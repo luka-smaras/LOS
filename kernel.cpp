@@ -35,5 +35,5 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     uintptr_t translated = memory_vmm_translate(0xC0000000 + 0x100);
     (void)translated;
 
-    print("cao ogi");
+    print("cao ema");
 }
