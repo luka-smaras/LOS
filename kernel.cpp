@@ -4,6 +4,7 @@
 #include "header/keyboard.h"
 #include "header/memory.h"
 #include "header/multiboot.h"
+#include "header/syscalls.h"
 
 extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     // The bootloader passes a magic number and a Multiboot information block.
@@ -35,5 +36,8 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     uintptr_t translated = memory_vmm_translate(0xC0000000 + 0x100);
     (void)translated;
 
-    print("cao ema");
+    print_banner();
+    char buffer[128];
+    input(buffer);
+    
 }

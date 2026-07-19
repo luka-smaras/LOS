@@ -1,3 +1,9 @@
+#ifndef KEYBOARD_H
+#define KEYBOARD_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
 #define SHIFT_LEFT_PRESSED 0x2A
 #define SHIFT_RIGHT_PRESSED 0x36
 #define SHIFT_LEFT_RELEASED 0xAA
@@ -7,6 +13,8 @@
 #define RIGHT_ARROW 0x4D
 #define UP_ARROW 0x48
 #define DOWN_ARROW 0x50
+#define KEYBOARD_BUFFER_SIZE 0xF00
+#define BACKSPACE 0x08
 
 static const char keymap[] = {
     0, 27, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
@@ -32,3 +40,5 @@ char scancode_to_ascii(uint8_t scancode, bool shift_pressed) {
     }
     return shift_pressed ? keymap_shift[scancode] : keymap[scancode];
 }
+
+#endif
