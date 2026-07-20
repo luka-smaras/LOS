@@ -20,7 +20,6 @@ void putchar(char c, uint8_t color){
         return;
     }
     vga_buffer[cursor_y * VGA_WIDTH + cursor_x] = (color << 8) | c;
-    cursor_x++;
 }
 
 void print(const char* c){
@@ -29,6 +28,7 @@ void print(const char* c){
     }
     for (const char* p = c; *p != '\0'; ++p) {
         putchar(*p, VGA_COLOR_OUTPUT);
+        cursor_x++;
     }
 }
 
@@ -104,13 +104,14 @@ char getchar(){
 void clr(){
     for(cursor_y = 0; cursor_y < VGA_HEIGHT; ++cursor_y)
         for(cursor_x = 0; cursor_x < VGA_WIDTH; ++cursor_x)
-            putchar(' ', BLACK);
+            putchar('\0', BLACK);
     cursor_x=0;
     cursor_y=0;
 }
 
 void input(char* buffer)
 {
+    putchar('_', VGA_COLOR_INPUT);
     size_t i = 0;
     while (i + 1 < KEYBOARD_BUFFER_SIZE) {
         char c = getchar();
@@ -122,19 +123,20 @@ void input(char* buffer)
                 --i;
                 if (cursor_x > 0) {
                     --cursor_x;
+                    putchar('_', BLACK);
                 } else if (cursor_y > 0) {
                     --cursor_y;
                     cursor_x = VGA_WIDTH - 1;
                 }
-                putchar(' ', BLACK);
-                cursor_x--;
             }
             continue;
         }
-        buffer[i++] = c;
+        buffer[i] = c;
         putchar(c, VGA_COLOR_INPUT);
+        cursor_x++;
+        putchar('_', VGA_COLOR_INPUT);
+        i++;
     }
-    if(strcomp("clr", buffer)) clr();
     buffer[i] = '\0';
     putchar('\n', VGA_COLOR_INPUT);
 }
@@ -142,6 +144,3 @@ void input(char* buffer)
 
 
 #endif // IO_H
-
-
-

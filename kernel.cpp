@@ -36,8 +36,9 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     uintptr_t translated = memory_vmm_translate(0xC0000000 + 0x100);
     (void)translated;
 
-    print_banner();
+    //print_banner();
     char buffer[128];
-    input(buffer);
-    
+    while(1){
+        input(buffer);
+    }
 }
