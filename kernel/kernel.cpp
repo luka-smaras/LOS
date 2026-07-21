@@ -1,10 +1,10 @@
 #include <stdint.h>
 #include "header/IO.h"
-#include "header/vga.h"
-#include "header/keyboard.h"
-#include "header/memory.h"
+#include "drivers/vga.h"
+#include "drivers/keyboard.h"
+#include "syscalls/sys_mem.h"
 #include "header/multiboot.h"
-#include "header/syscalls.h"
+#include "syscalls/syscalls.h"
 #include "header/shell.h"
 
 extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
@@ -38,5 +38,6 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     (void)translated;
 
     //print_banner();
+    print("sad radi i shell");
     shell_main();
 }

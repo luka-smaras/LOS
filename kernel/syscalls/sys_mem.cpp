@@ -1,4 +1,4 @@
-#include "header/memory.h"
+#include "sys_mem.h"
 #include "header/multiboot.h"
 
 // A small bitmap is enough for a simple PMM in a toy kernel.

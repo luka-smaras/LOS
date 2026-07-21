@@ -3,8 +3,8 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "vga.h"
-#include "keyboard.h"
+#include "../kernel/drivers/vga.h"
+#include "../kernel/drivers/keyboard.h"
 #include "string.h"
 
 static inline uint8_t inb(uint16_t port) {
