@@ -51,3 +51,9 @@ samih sistemskih poziva dok cu ja da gradim infrastrukturu, naravno bicu tu kao 
 
 ps.
 mala cikitita
+
+
+
+
+Za windows :
+& "C:\Program Files\qemu\qemu-system-i386.exe" -kernel .\build\kernel.elf -m 64M -serial stdio
