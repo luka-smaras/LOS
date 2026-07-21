@@ -5,6 +5,7 @@
 #include "header/memory.h"
 #include "header/multiboot.h"
 #include "header/syscalls.h"
+#include "header/shell.h"
 
 extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     // The bootloader passes a magic number and a Multiboot information block.
@@ -37,8 +38,5 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     (void)translated;
 
     //print_banner();
-    char buffer[128];
-    while(1){
-        input(buffer);
-    }
+    shell_main();
 }

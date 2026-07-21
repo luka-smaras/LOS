@@ -13,6 +13,17 @@ static inline uint8_t inb(uint16_t port) {
     return value;
 }
 
+
+void putchar(char c){
+    if (c == '\n') {
+        cursor_x = 0;
+        cursor_y++;
+        return;
+    }
+    vga_buffer[cursor_y * VGA_WIDTH + cursor_x] = (VGA_COLOR_OUTPUT << 8) | c;
+}
+
+//overloadovana funkcija
 void putchar(char c, uint8_t color){
     if (c == '\n') {
         cursor_x = 0;
@@ -27,7 +38,18 @@ void print(const char* c){
         return;
     }
     for (const char* p = c; *p != '\0'; ++p) {
-        putchar(*p, VGA_COLOR_OUTPUT);
+        putchar(*p);
+        cursor_x++;
+    }
+}
+
+//overloadovana funkcija
+void print(const char* c, uint8_t color){
+    if (c == nullptr) {
+        return;
+    }
+    for (const char* p = c; *p != '\0'; ++p) {
+        putchar(*p, color);
         cursor_x++;
     }
 }
@@ -116,18 +138,20 @@ void input(char* buffer)
     while (i + 1 < KEYBOARD_BUFFER_SIZE) {
         char c = getchar();
         if (c == '\n') {
+            putchar(' ');
             break;
         }
         if (c == BACKSPACE) {
             if (i > 0) {
+                putchar(' ');
                 --i;
                 if (cursor_x > 0) {
                     --cursor_x;
-                    putchar('_', BLACK);
                 } else if (cursor_y > 0) {
                     --cursor_y;
                     cursor_x = VGA_WIDTH - 1;
                 }
+                putchar('_', VGA_COLOR_INPUT);
             }
             continue;
         }
