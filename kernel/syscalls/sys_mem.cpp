@@ -1,5 +1,5 @@
 #include "sys_mem.h"
-#include "header/multiboot.h"
+#include "libraries/multiboot.h"
 
 // A small bitmap is enough for a simple PMM in a toy kernel.
 // Each bit represents one physical frame. Bit 0 means free, bit 1 means used.

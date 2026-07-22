@@ -1,11 +1,10 @@
-#include <stdint.h>
-#include "header/IO.h"
+#include "../libraries/IO.h"
 #include "drivers/vga.h"
 #include "drivers/keyboard.h"
 #include "syscalls/sys_mem.h"
-#include "header/multiboot.h"
+#include "../libraries/multiboot.h"
 #include "syscalls/syscalls.h"
-#include "header/shell.h"
+#include "../libraries/shell.h"
 
 extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     // The bootloader passes a magic number and a Multiboot information block.

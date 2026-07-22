@@ -34,11 +34,7 @@ static const char keymap_shift[] = {
     0, ' ', 0, 0, 0, 0,
 };
 
-char scancode_to_ascii(uint8_t scancode, bool shift_pressed) {
-    if (scancode > 127) {
-        return 0;
-    }
-    return shift_pressed ? keymap_shift[scancode] : keymap[scancode];
-}
+char scancode_to_ascii(uint8_t scancode, bool shift_pressed);
+char kb_getch();
 
 #endif
