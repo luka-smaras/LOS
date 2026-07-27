@@ -21,15 +21,22 @@ if errorlevel 1 (
 if not exist build mkdir build
 cd build
 
+set "CLANG_FLAGS=--target=i386-unknown-none-elf -m32 -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -I.. -I..\kernel -I..\kernel\drivers -I..\kernel\syscalls -I..\header"
+
 clang --target=i386-unknown-none-elf -m32 -c ..\boot.S -o boot.o
-clang --target=i386-unknown-none-elf -m32 -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -I.. -I..\kernel -I..\kernel\drivers -I..\kernel\syscalls -I..\header -c ..\kernel\kernel.cpp -o kernel.o
+clang %CLANG_FLAGS% -c ..\kernel\kernel.cpp -o kernel.o
+clang %CLANG_FLAGS% -c ..\kernel\drivers\vga.cpp -o vga.o
+clang %CLANG_FLAGS% -c ..\kernel\drivers\keyboard.cpp -o keyboard.o
+clang %CLANG_FLAGS% -c ..\kernel\io.cpp -o io.o
+
+set "OBJS=boot.o kernel.o vga.o keyboard.o io.o"
 
 if exist ..\kernel\syscalls\sys_mem.cpp (
-    clang --target=i386-unknown-none-elf -m32 -ffreestanding -fno-builtin -fno-exceptions -fno-rtti -I.. -I..\kernel -I..\kernel\drivers -I..\kernel\syscalls -I..\header -c ..\kernel\syscalls\sys_mem.cpp -o sys_mem.o
-    ld.lld -m elf_i386 -nostdlib -T linker.ld -e _start -o kernel.elf boot.o kernel.o sys_mem.o
-) else (
-    ld.lld -m elf_i386 -nostdlib -T linker.ld -e _start -o kernel.elf boot.o kernel.o
+    clang %CLANG_FLAGS% -c ..\kernel\syscalls\sys_mem.cpp -o sys_mem.o
+    set "OBJS=%OBJS% sys_mem.o"
 )
+
+ld.lld -m elf_i386 -nostdlib -T linker.ld -e _start -o kernel.elf %OBJS%
 
 echo Build finished: build\kernel.elf
 endlocal
