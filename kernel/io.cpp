@@ -11,6 +11,7 @@ void print(const char* c){
     for (const char* p = c; *p != '\0'; ++p) {
         vga_putchar(*p);
         cursor_x++;
+        if(*p == '\n') cursor_y++;
     }
 }
 
@@ -22,6 +23,7 @@ void print(const char* c, uint8_t color){
     for (const char* p = c; *p != '\0'; ++p) {
         vga_putchar(*p, color);
         cursor_x++;
+        
     }
 }
 
@@ -83,4 +85,12 @@ void input(char* buffer)
     }
     buffer[i] = '\0';
     vga_putchar('\n', VGA_COLOR_INPUT);
+    if(cursor_y == 25){
+        vga_scroll();
+        cursor_y--;
+    }
+        
+}
+void putchar(char c){
+    vga_putchar(c);
 }

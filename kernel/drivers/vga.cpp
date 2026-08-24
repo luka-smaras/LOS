@@ -34,3 +34,16 @@ void vga_clear_screen(){
     cursor_x=0;
     cursor_y=0;
 }
+void vga_scroll(){
+    for(size_t y = 0; y < VGA_HEIGHT-1; y++){
+        for(size_t x = 0; x < VGA_WIDTH; x++){
+            size_t newchar = (y+1) * VGA_WIDTH + x;
+            size_t oldchar = y * VGA_WIDTH + x;
+            vga_buffer[oldchar] = vga_buffer[newchar];
+        }
+    }
+    for(size_t x = 0; x < VGA_WIDTH; x++){
+        size_t ch = (VGA_HEIGHT-1) * VGA_WIDTH + x;
+        vga_buffer[ch] = ' ';
+    }
+}

@@ -13,8 +13,10 @@ clang $CLANG_FLAGS -c ../kernel/kernel.cpp -o kernel.o
 clang $CLANG_FLAGS -c ../kernel/drivers/vga.cpp -o vga.o
 clang $CLANG_FLAGS -c ../kernel/drivers/keyboard.cpp -o keyboard.o
 clang $CLANG_FLAGS -c ../kernel/io.cpp -o io.o
+clang $CLANG_FLAGS -c ../libraries/string.cpp -o string.o
+clang $CLANG_FLAGS -c ../libraries/time.cpp -o time.o
 
-OBJS="boot.o kernel.o vga.o keyboard.o io.o"
+OBJS="boot.o kernel.o vga.o keyboard.o io.o string.o time.o"
 
 if [ -f ../kernel/syscalls/sys_mem.cpp ]; then
     clang $CLANG_FLAGS -c ../kernel/syscalls/sys_mem.cpp -o sys_mem.o
@@ -22,3 +24,5 @@ if [ -f ../kernel/syscalls/sys_mem.cpp ]; then
 fi
 
 ld.lld -m elf_i386 -nostdlib -T linker.ld -e _start -o kernel.elf $OBJS
+
+qemu-system-i386 -kernel kernel.elf -m 64M

@@ -40,5 +40,6 @@ extern size_t cursor_y;
 void vga_putchar(char c);
 void vga_putchar(char c, uint8_t color);
 void vga_clear_screen();
+void vga_scroll();
 
 #endif

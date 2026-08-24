@@ -9,4 +9,8 @@ static inline uint8_t inb(uint16_t port) {
     return value;
 }
 
+static inline void outb(uint16_t port, char value){
+    __asm__ volatile("outb %0, %1" : : "a"(value), "Nd"(port));
+}
+
 #endif

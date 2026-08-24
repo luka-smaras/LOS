@@ -37,6 +37,5 @@ extern "C" void kernel_main(uint32_t magic, multiboot_info* info) {
     (void)translated;
 
     //print_banner();
-    print("sad radi i shell");
     shell_main();
 }
